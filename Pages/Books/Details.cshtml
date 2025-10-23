@@ -35,6 +35,21 @@
         <dd class="col-sm-10">
             @Model.Book.PublishingDate.ToString("dd/MM/yyyy")
         </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.Book.Publisher)
+        </dt>
+        <dd class="col-sm-10">
+            @Model.Book.Publisher?.PublisherName
+        </dd>
+
+        <dt class="col-sm-2">
+            @Html.DisplayName("Categories")
+        </dt>
+        <dd class="col-sm-10">
+            @(Model.Book.BookCategories != null && Model.Book.BookCategories.Any()
+                        ? string.Join(", ", Model.Book.BookCategories.Select(bc => bc.Category.CategoryName))
+                        : "—")
+        </dd>
     </dl>
 </div>
 <div>
