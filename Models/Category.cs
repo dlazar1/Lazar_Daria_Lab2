@@ -1,8 +1,12 @@
-﻿namespace Lazar_Daria_Lab2.Models
+﻿using System.ComponentModel.DataAnnotations;
+
+namespace Lazar_Daria_Lab2.Models
 {
     public class Category
     {
         public int ID { get; set; }
+
+        [Display(Name = "Category Name")]
         public string CategoryName { get; set; }
 
         public ICollection<BookCategory>? BookCategories { get; set; }
